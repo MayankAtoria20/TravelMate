@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0B0F14;
+  --color-lagoon: #A3FF12;
+  --color-lagoon-dark: #8BE000;
+  --color-mist: #0B0F14;
+  --color-sun: #A3FF12;
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-mist text-white font-sans antialiased;
+}
+
+h1, h2, h3 {
+  @apply font-display text-white;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-bold transition-colors;
+}
+
+.btn-primary {
+  @apply bg-lagoon text-ink hover:bg-lagoon-dark;
+}
+
+.btn-ghost {
+  @apply border border-white/20 text-white hover:bg-white/10;
+}
+
+.field {
+  @apply w-full rounded-lg border border-white/20 bg-[#151B23] px-3 py-2.5 text-white placeholder:text-gray-400;
+}
