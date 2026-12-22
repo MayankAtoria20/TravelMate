@@ -209,9 +209,25 @@ Add your Gemini API key using the variable specified in `server/.env.example`.
 
 ## 👨‍💻 Author
 
-**Mayank Atoria**
+## 📸 Application Screenshots
 
-GitHub: [@MayankAtoria20](https://github.com/MayankAtoria20)
+### 🏠 Home Page
+![TravelMate Home](screenshots/home.png)
+
+### 🌍 Explore Destinations
+![Explore Destinations](screenshots/explore.png)
+
+### 🤖 AI Travel Assistant
+![AI Travel Assistant](screenshots/AI_trip.png)
+
+### 🗓️ Generated AI Itinerary
+![Generated AI Itinerary](screenshots/Generated%20AI%20Itinerary.png)
+
+### ✈️ My Trips
+![My Trips](screenshots/My%20Trips.png)
+
+### 📊 Dashboard
+![TravelMate Dashboard](screenshots/Dashboard.png)
 
 ## 📄 License
 
