@@ -1,35 +1,128 @@
-# TravelMate — MySQL edition
+# 🌍 TravelMate – AI-Powered Travel Planner
 
-This is your React + Vite frontend and Express backend converted from MongoDB/Mongoose to MySQL. The existing UI, Gemini itinerary generation (with template fallback), destination data, weather service, JWT authentication, and trip-saving endpoints are retained.
+An intelligent travel planning web application that helps users explore destinations, generate personalized travel itineraries, check weather information, and manage their trips in one place.
 
-## Requirements
-- Node.js 18 or newer
-- MySQL 8.0 or newer
+TravelMate combines modern web technologies with Google's Gemini AI to simplify travel planning and provide a better user experience.
 
-## 1. Create the MySQL database
-Start MySQL (for example, with MySQL Workbench) and run:
+## ✨ Features
 
-```sql
-CREATE DATABASE travelmate CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+- 🤖 **AI-Powered Itinerary Generation:** Generate personalized travel itineraries using Google Gemini AI.
+- 🌎 **Explore Destinations:** Discover travel destinations and explore available information.
+- 🌤️ **Weather Information:** Access weather information for travel destinations.
+- 🔐 **User Authentication:** Secure registration and login using JWT authentication.
+- 💾 **Trip Management:** Save and manage personalized travel plans.
+- 💰 **Budget Planning:** Organize trips based on travel budgets.
+- 📱 **Responsive Interface:** User-friendly React-based interface.
+- 🔄 **Fallback Itinerary:** Built-in itinerary templates when Gemini AI is unavailable.
+
+## 🛠️ Technology Stack
+
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
+
+**Database**
+- MySQL 8.0+
+- mysql2
+
+**Authentication & AI**
+- JSON Web Token (JWT)
+- bcrypt
+- Google Gemini API
+
+## 📁 Project Structure
+
+```text
+TravelMate/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── schema.sql
+│   ├── .env.example
+│   └── package.json
+│
+├── .gitignore
+└── README.md
 ```
 
-You can instead import `server/schema.sql`, which creates the database and both tables. The backend also creates `users` and `trips` tables automatically on startup after connecting to the database.
+## ⚙️ Installation and Setup
 
-## 2. Configure and start the backend
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js 18 or newer
+- MySQL 8.0 or newer
+- Git
+- npm
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/MayankAtoria20/TravelMate.git
+cd TravelMate
+```
+
+### 2. Create the MySQL Database
+
+Start your MySQL server and execute:
+
+```sql
+CREATE DATABASE travelmate
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+Alternatively, import `server/schema.sql`.
+
+The backend also creates the required `users` and `trips` tables automatically after connecting to MySQL.
+
+### 3. Configure the Backend
 
 ```bash
 cd server
 npm install
 ```
-Copy `server/.env.example` to `server/.env` and enter your MySQL credentials. Set a long random `JWT_SECRET`. Add a Gemini API key if you want AI-generated itineraries; the built-in itinerary template works without one.
+
+Copy `server/.env.example` to `server/.env` and configure your environment variables.
+
+Configure your MySQL credentials and JWT secret.
+
+Add your Gemini API key if you want AI-generated itineraries.
+
+**Important:** Never upload your `.env` file or expose your API keys.
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The API runs at `http://localhost:5000`. Check `http://localhost:5000/api/health`.
+Backend URL:
 
-## 3. Start the frontend
+```text
+http://localhost:5000
+```
+
+Health Check:
+
+```text
+http://localhost:5000/api/health
+```
+
+### 4. Configure the Frontend
+
 Open a second terminal:
 
 ```bash
@@ -38,28 +131,79 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`). Vite forwards `/api` requests to the backend on port 5000.
+Open the local URL provided by Vite (normally):
 
-## MySQL environment variables
+```text
+http://localhost:5173
+```
 
-| Variable | Example | Meaning |
-|---|---|---|
-| `DB_HOST` | `127.0.0.1` | MySQL server host |
-| `DB_PORT` | `3306` | MySQL port |
-| `DB_USER` | `root` | MySQL username |
-| `DB_PASSWORD` | your local password | MySQL password |
-| `DB_NAME` | `travelmate` | Database name |
-| `DB_CONNECTION_LIMIT` | `10` | Connection pool size |
+The frontend uses Vite to forward `/api` requests to the backend running on port 5000.
 
-Never put database credentials in frontend environment variables or commit `.env` files.
+## 🗄️ Database Design
 
-## Database design
-- `users`: account name, unique email, bcrypt password hash, timestamps.
-- `trips`: owner (`user_id`), destination, number of days, budget, interests (JSON), itinerary plan (JSON), timestamps.
+TravelMate uses MySQL with two primary tables:
 
-The `trips.user_id` foreign key cascades when a user is deleted. Trip endpoints only return or delete trips belonging to the signed-in user. All SQL input values use parameterized queries.
+**Users Table**
+- User account name
+- Unique email address
+- Bcrypt password hash
+- Timestamps
 
-## Important notes
-- MongoDB and Mongoose dependencies and models have been removed. The backend now uses `mysql2`.
-- This conversion does not automatically copy records from an existing MongoDB database. Existing accounts and trips must be migrated separately if you need to preserve them.
-- For deployment, provision a MySQL database and set the `DB_*` variables in your backend host's environment settings. `server/render.yaml` documents the required Render environment variables; Render does not provision the external MySQL database through this file.
+**Trips Table**
+- User ID
+- Destination
+- Number of days
+- Budget
+- Interests (JSON)
+- Itinerary plan (JSON)
+- Timestamps
+
+### Database Security
+
+- Passwords are stored as bcrypt hashes.
+- JWT authentication protects user-specific operations.
+- Parameterized SQL queries help prevent SQL injection.
+- Users can only access or delete their own saved trips.
+- Foreign key constraints maintain relational integrity.
+
+## 🔑 Environment Variables
+
+Configure the following variables in `server/.env`:
+
+| Variable | Description |
+|---|---|
+| `DB_HOST` | MySQL server host |
+| `DB_PORT` | MySQL server port |
+| `DB_USER` | MySQL username |
+| `DB_PASSWORD` | MySQL password |
+| `DB_NAME` | Database name |
+| `DB_CONNECTION_LIMIT` | Database connection pool size |
+| `JWT_SECRET` | Secret used for JWT authentication |
+
+Add your Gemini API key using the variable specified in `server/.env.example`.
+
+## 🚀 Future Enhancements
+
+- Integration with hotel and flight booking services.
+- Interactive destination maps.
+- More advanced AI-based travel recommendations.
+- Multi-currency budget conversion.
+- Collaborative trip planning.
+- Travel expense tracking.
+
+## 📌 Important Notes
+
+- The original MongoDB/Mongoose implementation has been converted to MySQL using `mysql2`.
+- Existing MongoDB records are not automatically migrated.
+- A MySQL database must be provisioned separately for deployment.
+- `server/render.yaml` documents the required Render environment variables but does not provision an external MySQL database.
+
+## 👨‍💻 Author
+
+**Mayank Atoria**
+
+GitHub: [@MayankAtoria20](https://github.com/MayankAtoria20)
+
+## 📄 License
+
+This project is available for educational and portfolio purposes.
